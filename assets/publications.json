@@ -12,7 +12,7 @@
   {
     "year": 2026,
     "title": "UVSENet: A Semantic-Embedded dual branch fusion network for urban villages mapping",
-    "authors": "Qiu S, Shen S, Song C, Li C",
+    "authors": "Qiu S, Shen S*, Song C, Li C",
     "journal": "International Journal of Applied Earth Observation and Geoinformation",
     "group": "geoai",
     "doi": "10.1016/j.jag.2026.105437",
@@ -328,6 +328,27 @@
     "doi": "",
     "url": "",
     "detail": "97(3): 1–13（简历所列页码）"
+  },
+  {
+    "year": 2016,
+    "title": "Quantitative visualization about differences between scientists concerned nature disasters and historic events",
+    "authors": "Shen S, Cheng C, Su K, Yang J, Yang S",
+    "journal": "2016 International Conference on Behavioral, Economic and Socio-cultural Computing (BESC)",
+    "group": "climate",
+    "doi": "10.1109/BESC.2016.7804495",
+    "url": "",
+    "detail": "1–6"
+  },
+  {
+    "year": 2014,
+    "title": "信息技术在美丽乡村建设中的作用及对策",
+    "authors": "沈石, 欧阳海鹰, 陈柏松, 孙英泽",
+    "journal": "农业网络信息",
+    "group": "human",
+    "doi": "",
+    "url": "https://caod.oriprobe.com/issues/1526127/toc.htm",
+    "link_type": "issue_contents",
+    "detail": "2014(10): 24–27"
   },
   {
     "year": 2013,

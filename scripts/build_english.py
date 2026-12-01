@@ -39,7 +39,7 @@ class EnglishPage(HTMLParser):
                 if key=='href' and a.get('hreflang')=='en':value=Path(value).name
                 if key=='href' and a.get('hreflang')=='zh-CN':value='zh/'+Path(value).name
                 if key=='aria-current' and a.get('hreflang')=='zh-CN':continue
-            if key=='aria-label' and self.in_paper:value=value.replace('检索文献','Find paper').replace('期刊原文','Publisher').replace('：',': ')
+            if key=='aria-label' and self.in_paper:value=value.replace('检索文献','Find paper').replace('期刊原文','Publisher').replace('期刊目录','Issue contents').replace('：',': ')
             if key=='href' and tag=='link' and a.get('rel')=='canonical':value=value.replace('/zh/','/')
             if key=='content' and a.get('property')=='og:url':value=value.replace('/zh/','/')
             translated.append(f'{key}="{html.escape(value,quote=True)}"')
@@ -53,7 +53,7 @@ class EnglishPage(HTMLParser):
         if tag=='article':self.in_paper=False
     def handle_data(self,text):
         if self.in_paper:
-            text=text.replace('检索文献 ↗','Find paper ↗').replace('期刊原文 ↗','Publisher ↗').replace('（简历所列页码）',' (pages as listed in CV)').replace('简历所列年份：','Year listed in CV: ')
+            text=text.replace('检索文献 ↗','Find paper ↗').replace('期刊原文 ↗','Publisher ↗').replace('期刊目录 ↗','Contents ↗').replace('（简历所列页码）',' (pages as listed in CV)').replace('简历所列年份：','Year listed in CV: ')
         else:text=self.translate(text)
         self.out.append(html.escape(text,quote=False))
 def main():

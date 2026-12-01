@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def render(p):
     esc = html.escape
     url = 'https://doi.org/' + p['doi'] if p['doi'] else p['url'] or 'https://search.crossref.org/?q=' + quote(p['title'])
-    label = 'DOI ↗' if p['doi'] else '期刊原文 ↗' if p['url'] else '检索文献 ↗'
+    label = 'DOI ↗' if p['doi'] else '期刊目录 ↗' if p.get('link_type') == 'issue_contents' and p['url'] else '期刊原文 ↗' if p['url'] else '检索文献 ↗'
     detail = ' · ' + esc(p['detail']) if p['detail'] else ''
     authors = esc(p['authors']).replace('Shen S', '<strong>Shen S</strong>').replace('沈石', '<strong>沈石</strong>')
     return f'''<article class="publication" data-year="{p['year']}" data-group="{esc(p['group'])}"><span class="pub-year">{p['year']}</span><div><h3>{esc(p['title'])}</h3><p class="authors">{authors}</p><p class="journal">{esc(p['journal'])}<span>{detail}</span></p></div><a class="pub-link" href="{esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="{esc(label + '：' + p['title'])}">{label}</a></article>'''
