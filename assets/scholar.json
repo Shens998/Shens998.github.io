@@ -2,13 +2,22 @@
   "profile_id": "qGDGTIIAAAAJ",
   "profile_url": "https://scholar.google.com/citations?user=qGDGTIIAAAAJ&hl=en",
   "name": "Shi Shen",
-  "affiliation": "Beijing Normal University",
-  "verified_at": "2026-11-12",
-  "verification_method": "author_supplied",
+  "affiliation": "北京师范大学 Verified email at bnu.edu.cn -  Homepage 地理信息时空分析，区域可持续发展模拟与预估，生态水文过程，自然灾害",
+  "verified_at": "2026-12-01T13:26:45+00:00",
+  "verification_method": "direct_profile",
   "since_year": 2021,
   "metrics": {
-    "citations": {"all": 2027, "since": 1873},
-    "h_index": {"all": 23, "since": 21},
-    "i10_index": {"all": 49, "since": 47}
+    "citations": {
+      "all": 2039,
+      "since": 1885
+    },
+    "h_index": {
+      "all": 23,
+      "since": 21
+    },
+    "i10_index": {
+      "all": 49,
+      "since": 47
+    }
   }
 }

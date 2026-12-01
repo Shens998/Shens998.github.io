@@ -226,5 +226,6 @@
   "服务": "Service",
   "论文": "Publications",
   "专著": "Books",
-  "知识产权": "Intellectual property"
+  "知识产权": "Intellectual property",
+  "按年份倒序排列。* 通讯作者，# 共同第一作者；作者及标记依据个人简历或正式出版记录，部分作者列表为缩写。": "Listed by year, newest first. * Corresponding author; # Co-first author. Authors and contribution markings follow the supplied CV or publisher records; some author lists are abbreviated. Publication titles retain their original language."
 }
