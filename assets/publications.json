@@ -17,7 +17,10 @@
     "group": "geoai",
     "doi": "10.1016/j.jag.2026.105437",
     "url": "",
-    "detail": "152: 105437"
+    "detail": "152: 105437",
+    "selected": true,
+    "summary_en": "A semantic-embedded dual-branch fusion network for mapping urban villages from remote sensing imagery.",
+    "summary_zh": "提出语义嵌入的双分支融合网络，用于城中村遥感制图。"
   },
   {
     "year": 2026,
@@ -37,7 +40,9 @@
     "group": "geoai",
     "doi": "",
     "url": "",
-    "detail": "1–14（简历所列页码）"
+    "detail": "1–14",
+    "title_en": "Spatiotemporal evolution and influencing factors of museums in Guangdong Province",
+    "journal_en": "Journal of Capital Normal University (Natural Science Edition)"
   },
   {
     "year": 2025,
@@ -47,7 +52,11 @@
     "group": "climate",
     "doi": "10.3390/land14091892",
     "url": "",
-    "detail": "14(9): 1892"
+    "detail": "14(9): 1892",
+    "selected": true,
+    "summary_en": "Single- and multi-hazard impact indices tracking the changing geography of meteorological disasters in China, 2004–2021.",
+    "summary_zh": "构建单灾种与多灾种综合影响指数，分析 2004—2021 年中国气象灾害影响的时空演变。",
+    "figure": "hazard"
   },
   {
     "year": 2025,
@@ -57,7 +66,10 @@
     "group": "human",
     "doi": "10.1016/j.landusepol.2025.107558",
     "url": "",
-    "detail": "154: 107558"
+    "detail": "154: 107558",
+    "selected": true,
+    "summary_en": "Disentangling how climate change and human activities jointly drive farmland loss on the Tibetan Plateau.",
+    "summary_zh": "解析气候变化与人类活动对青藏高原耕地流失的耦合影响。"
   },
   {
     "year": 2025,
@@ -87,7 +99,10 @@
     "group": "climate",
     "doi": "10.1016/j.ijdrr.2024.104561",
     "url": "",
-    "detail": "108: 104561"
+    "detail": "108: 104561",
+    "selected": true,
+    "summary_en": "A prefecture-level assessment of health risk from hot extremes across China, combining hazard, exposure and vulnerability.",
+    "summary_zh": "从危险性、暴露度与脆弱性出发，开展中国地级市尺度的极端高温健康风险评估。"
   },
   {
     "year": 2024,
@@ -117,7 +132,11 @@
     "group": "climate",
     "doi": "10.1057/s41599-023-01922-5",
     "url": "",
-    "detail": "10: 426"
+    "detail": "10: 426",
+    "selected": true,
+    "summary_en": "How the world responded online to Super Typhoon Haiyan, and which socioeconomic factors shaped that response.",
+    "summary_zh": "以超强台风“海燕”为例，刻画全球在线社会响应及其社会经济影响因素。",
+    "figure": "haiyan"
   },
   {
     "year": 2023,
@@ -125,7 +144,7 @@
     "authors": "Huang J, Shen S*, Zhao M*, et al.",
     "journal": "GeoHealth",
     "group": "climate",
-    "doi": "",
+    "doi": "10.1029/2022GH000725",
     "url": "",
     "detail": "7(1): e2022GH000725"
   },
@@ -147,7 +166,9 @@
     "group": "human",
     "doi": "",
     "url": "",
-    "detail": "59(1): 136–146"
+    "detail": "59(1): 136–146",
+    "title_en": "Drivers of cropland pattern dynamics in the Yarlung Tsangpo River basin, 2000–2015",
+    "journal_en": "Journal of Beijing Normal University (Natural Science)"
   },
   {
     "year": 2022,
@@ -155,7 +176,7 @@
     "authors": "Dai K, Cheng C, Shen S*, et al.",
     "journal": "International Journal of Disaster Risk Reduction",
     "group": "geoai",
-    "doi": "",
+    "doi": "10.1016/j.ijdrr.2021.102736",
     "url": "",
     "detail": "69: 102736"
   },
@@ -165,7 +186,7 @@
     "authors": "Dai K, Shen S*, Cheng C*",
     "journal": "Scientific Reports",
     "group": "geoai",
-    "doi": "",
+    "doi": "10.1038/s41598-022-07646-x",
     "url": "",
     "detail": "12: 3644"
   },
@@ -177,7 +198,9 @@
     "group": "geoai",
     "doi": "",
     "url": "",
-    "detail": "29(03): 26–30"
+    "detail": "29(03): 26–30",
+    "title_en": "Problems and strategies in the spatial database curriculum",
+    "journal_en": "Geomatics World"
   },
   {
     "year": 2022,
@@ -187,7 +210,9 @@
     "group": "climate",
     "doi": "",
     "url": "",
-    "detail": "58(02): 318–327"
+    "detail": "58(02): 318–327",
+    "title_en": "Assessing urban flood mitigation capacity on the Tibetan Plateau: a case study of Lhasa",
+    "journal_en": "Journal of Beijing Normal University (Natural Science)"
   },
   {
     "year": 2022,
@@ -197,7 +222,11 @@
     "group": "human",
     "doi": "10.1016/j.jag.2022.102789",
     "url": "",
-    "detail": "110: 102789"
+    "detail": "110: 102789",
+    "selected": true,
+    "summary_en": "A hybrid model coupling spatiotemporal convolution with cellular automata to simulate land-use and land-cover change.",
+    "summary_zh": "将时空卷积与元胞自动机耦合，构建土地利用/覆被变化模拟模型 ST-CA。",
+    "figure": "stca"
   },
   {
     "year": 2021,
@@ -205,8 +234,8 @@
     "authors": "Shen S, Huang J, Cheng C, et al.",
     "journal": "ISPRS International Journal of Geo-Information",
     "group": "geoai",
-    "doi": "",
-    "url": "https://www.mdpi.com/2220-9964/10/11/744",
+    "doi": "10.3390/ijgi10110744",
+    "url": "",
     "detail": "10(11): 744"
   },
   {
@@ -215,9 +244,9 @@
     "authors": "Zhang T#, Shen S#, Cheng C, et al.",
     "journal": "International Journal of Geographical Information Science",
     "group": "climate",
-    "doi": "",
+    "doi": "10.1080/13658816.2020.1869746",
     "url": "",
-    "detail": "简历所列年份：2021"
+    "detail": "35(11): 2216–2237"
   },
   {
     "year": 2020,
@@ -225,7 +254,7 @@
     "authors": "Cheng C, Zhang T, Song C*, Shen S*, et al.",
     "journal": "GeoHealth",
     "group": "geoai",
-    "doi": "",
+    "doi": "10.1029/2020GH000332",
     "url": "",
     "detail": "4(12): e2020GH000332"
   },
@@ -237,7 +266,9 @@
     "group": "geoai",
     "doi": "",
     "url": "",
-    "detail": "2020(1)"
+    "detail": "2020(1)",
+    "title_en": "GDELT: event big data for sensing global social dynamics",
+    "journal_en": "World Regional Studies"
   },
   {
     "year": 2020,
@@ -255,9 +286,9 @@
     "authors": "Dai K#, Shen S#, Cheng C, et al.",
     "journal": "Sustainability",
     "group": "human",
-    "doi": "",
+    "doi": "10.3390/su122310041",
     "url": "",
-    "detail": "12(23): 1–20"
+    "detail": "12(23): 10041"
   },
   {
     "year": 2019,
@@ -267,7 +298,9 @@
     "group": "geoai",
     "doi": "",
     "url": "",
-    "detail": "39(7): 1063–1071"
+    "detail": "39(7): 1063–1071",
+    "title_en": "Fluctuations in China–US geopolitical relations over the past 40 years and their context",
+    "journal_en": "Scientia Geographica Sinica"
   },
   {
     "year": 2019,
@@ -275,8 +308,8 @@
     "authors": "Cheng C, Zhang T, Su K, Gao P, Shen S*",
     "journal": "ISPRS International Journal of Geo-Information",
     "group": "climate",
-    "doi": "",
-    "url": "https://www.mdpi.com/2220-9964/8/8/358",
+    "doi": "10.3390/ijgi8080358",
+    "url": "",
     "detail": "8(8): 358"
   },
   {
@@ -285,7 +318,7 @@
     "authors": "Shen S, Ye S, Cheng C, et al.",
     "journal": "Journal of Geophysical Research: Atmospheres",
     "group": "climate",
-    "doi": "",
+    "doi": "10.1029/2018JD028414",
     "url": "",
     "detail": "123(17): 8936–8948"
   },
@@ -295,7 +328,7 @@
     "authors": "Shen S, Cheng C, Song C, et al.",
     "journal": "Natural Hazards",
     "group": "climate",
-    "doi": "",
+    "doi": "10.1007/s11069-018-3279-y",
     "url": "",
     "detail": "92(3): 1809–1820"
   },
@@ -305,8 +338,8 @@
     "authors": "Shen S, Cheng C, Yang J, et al.",
     "journal": "PLOS ONE",
     "group": "climate",
-    "doi": "",
-    "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0191250",
+    "doi": "10.1371/journal.pone.0191250",
+    "url": "",
     "detail": "13(1): e0191250"
   },
   {
@@ -315,7 +348,7 @@
     "authors": "Shen S, Murzintcev N, Song C, et al.",
     "journal": "Information Discovery and Delivery",
     "group": "geoai",
-    "doi": "",
+    "doi": "10.1108/IDD-01-2017-0003",
     "url": "",
     "detail": "45(4): 220–226"
   },
@@ -325,9 +358,9 @@
     "authors": "Shen S, Shen Z, Zhao M",
     "journal": "Wireless Personal Communications",
     "group": "human",
-    "doi": "",
+    "doi": "10.1007/s11277-017-4723-0",
     "url": "",
-    "detail": "97(3): 1–13（简历所列页码）"
+    "detail": "97(3): 4251–4263"
   },
   {
     "year": 2016,
@@ -348,7 +381,9 @@
     "doi": "",
     "url": "https://caod.oriprobe.com/issues/1526127/toc.htm",
     "link_type": "issue_contents",
-    "detail": "2014(10): 24–27"
+    "detail": "2014(10): 24–27",
+    "title_en": "The role of information technology in building beautiful villages, and strategies",
+    "journal_en": "Agriculture Network Information"
   },
   {
     "year": 2013,
@@ -358,6 +393,8 @@
     "group": "geoai",
     "doi": "",
     "url": "",
-    "detail": "S1: 287–291"
+    "detail": "S1: 287–291",
+    "title_en": "Design and implementation of a Google Maps-based online survey system for invasive alien plants",
+    "journal_en": "Journal of Central South University (Science and Technology)"
   }
 ]
