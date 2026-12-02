@@ -44,7 +44,7 @@ def main():
         if n != 1:
             raise ValueError(f'Expected exactly one publication region in {filename}')
         if filename.endswith('/index.html'):
-            content = re.sub(r'(<span class="heading-count">)\d+(</span>)', lambda m: m[1] + str(len(papers)) + m[2], content)
+            content = re.sub(r'(学术论文\s*<span class="heading-count">)\d+(</span>)', lambda m: m[1] + str(len(papers)) + m[2], content)
         path.write_text(content, encoding='utf-8')
     import runpy
     runpy.run_path(str(ROOT / 'scripts/render_scholar.py'), run_name='__main__')

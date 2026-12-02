@@ -8,7 +8,7 @@ import json
 import re
 import struct
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC = ['index.html','profile.html','404.html','robots.txt','sitemap.xml','assets/style.css','assets/site.js','assets/profile.js','assets/favicon.svg','assets/publications.json','assets/scholar.json','assets/figure-sources.json','assets/language.js','zh/index.html','zh/profile.html','zh/404.html']
+PUBLIC = ['index.html','profile.html','404.html','robots.txt','sitemap.xml','assets/style.css','assets/site.js','assets/profile.js','assets/favicon.svg','assets/atlas-base.svg','assets/publications.json','assets/scholar.json','assets/figure-sources.json','assets/language.js','zh/index.html','zh/profile.html','zh/404.html']
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(); self.ids=[]; self.links=[]; self.papers=[]

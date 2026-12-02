@@ -104,8 +104,30 @@ if (publications.length && search && yearSelect) {
   let leadOnly = false;
   let limit = 6;
 
-  // Inject BibTeX copy buttons progressively
+  // Inject domain/role micro-badges & BibTeX copy buttons progressively
+  const groupLabels = isEnglish
+    ? { geoai: 'GeoAI', climate: 'Climate & Risk', human: 'Human–Env' }
+    : { geoai: 'GeoAI', climate: '气候与灾害', human: '人地系统' };
+
   publications.forEach(article => {
+    const body = article.querySelector('div:not(.pub-actions)');
+    if (body) {
+      const metaRow = document.createElement('div');
+      metaRow.className = 'pub-meta-row';
+      const g = article.dataset.group || 'geoai';
+      const gBadge = document.createElement('span');
+      gBadge.className = `pub-badge ${g}`;
+      gBadge.textContent = groupLabels[g] || g;
+      metaRow.append(gBadge);
+      if (article.dataset.role === 'lead') {
+        const rBadge = document.createElement('span');
+        rBadge.className = 'pub-badge lead';
+        rBadge.textContent = isEnglish ? '1st / Corr*' : '第一／通讯作者';
+        metaRow.append(rBadge);
+      }
+      body.append(metaRow);
+    }
+
     const actions = article.querySelector('.pub-actions');
     if (!actions) return;
     const btn = document.createElement('button');
@@ -125,6 +147,22 @@ if (publications.length && search && yearSelect) {
       });
     });
     actions.append(btn);
+  });
+
+  // Add live counts to category filter tabs
+  const groupCounts = { all: publications.length, geoai: 0, climate: 0, human: 0 };
+  publications.forEach(p => {
+    const g = p.dataset.group;
+    if (g in groupCounts) groupCounts[g] += 1;
+  });
+  document.querySelectorAll('[data-filter]').forEach(b => {
+    const g = b.dataset.filter;
+    if (g in groupCounts && !b.querySelector('.filter-count')) {
+      const pill = document.createElement('span');
+      pill.className = 'filter-count';
+      pill.textContent = String(groupCounts[g]);
+      b.append(pill);
+    }
   });
 
   const allYearsDesc = [...new Set(publications.map(p => p.dataset.year))].sort((a, b) => Number(b) - Number(a));
@@ -260,6 +298,150 @@ if (publications.length && search && yearSelect) {
   yearSelect.addEventListener('change', () => { limit = 12; update(); });
   more?.addEventListener('click', () => { limit += 12; update(); });
 
+  document.querySelector('#reset-filters')?.addEventListener('click', () => {
+    topic = 'all';
+    leadOnly = false;
+    search.value = '';
+    yearSelect.value = 'all';
+    limit = 6;
+    update();
+  });
+
+  // News header "View 2026 papers" link pre-filters publications to 2026
+  document.querySelector('.news-header .text-link')?.addEventListener('click', () => {
+    topic = 'all';
+    leadOnly = false;
+    search.value = '';
+    if ([...yearSelect.options].some(o => o.value === '2026')) {
+      yearSelect.value = '2026';
+    }
+    limit = 12;
+    update();
+  });
+
+  // Interactive Research Atlas
+  const atlasControls = [...document.querySelectorAll('.atlas-pin, .atlas-scale-chip')];
+  const atlasTitle = document.querySelector('#atlas-panel-title');
+  const atlasCoords = document.querySelector('#atlas-panel-coords');
+  const atlasCount = document.querySelector('#atlas-panel-count');
+  const atlasList = document.querySelector('#atlas-panel-list');
+  const atlasNote = document.querySelector('#atlas-panel-note');
+  const atlasFilterLink = document.querySelector('#atlas-filter-link');
+
+  if (atlasControls.length && atlasList) {
+    const pubByDoi = new Map();
+    const pubByTitle = new Map();
+    publications.forEach(p => {
+      if (p.dataset.doi) pubByDoi.set(p.dataset.doi, p);
+      const t = (p.querySelector('h3')?.textContent || '').trim();
+      if (t) pubByTitle.set(t, p);
+    });
+
+    let activeAtlasTheme = 'all';
+
+    function selectAtlasSite(ctrl) {
+      atlasControls.forEach(c => {
+        const active = c === ctrl;
+        c.classList.toggle('is-active', active);
+        c.setAttribute('aria-pressed', String(active));
+      });
+
+      const labelEl = ctrl.querySelector('.pin-label') || ctrl.querySelector('span:not(.domain-dot)');
+      const name = (labelEl?.textContent || '').trim();
+      const coords = ctrl.dataset.coords || '';
+      const keys = (ctrl.dataset.papers || '').split('|').filter(Boolean);
+      const matched = keys
+        .map(k => pubByDoi.get(k) || pubByTitle.get(k))
+        .filter(Boolean)
+        .sort((a, b) => Number(b.dataset.year || 0) - Number(a.dataset.year || 0));
+      activeAtlasTheme = ctrl.dataset.theme || 'all';
+
+      if (atlasTitle) atlasTitle.textContent = name;
+      if (atlasCoords) atlasCoords.textContent = coords;
+      if (atlasCount) {
+        atlasCount.textContent = isEnglish
+          ? `${matched.length} ${matched.length === 1 ? 'study' : 'studies'}`
+          : `${matched.length} 篇研究`;
+      }
+      if (atlasNote) atlasNote.hidden = matched.length > 0;
+
+      atlasList.innerHTML = '';
+      matched.forEach(article => {
+        const li = document.createElement('li');
+        li.className = 'atlas-paper-item';
+        const g = article.dataset.group || 'geoai';
+        li.dataset.group = g;
+
+        const year = article.dataset.year || '';
+        const title = (article.querySelector('h3')?.textContent || '').trim();
+        const journalEl = article.querySelector('.journal');
+        const journal = (journalEl?.textContent || '').trim();
+        const linkEl = article.querySelector('.pub-link');
+
+        const top = document.createElement('div');
+        top.className = 'atlas-paper-top';
+        const yrSpan = document.createElement('span');
+        yrSpan.textContent = year;
+        const badge = document.createElement('span');
+        badge.className = `pub-badge ${g}`;
+        badge.textContent = groupLabels[g] || g;
+        top.append(yrSpan, badge);
+
+        const h4 = document.createElement('p');
+        h4.className = 'atlas-paper-title';
+        h4.textContent = title;
+
+        const jP = document.createElement('p');
+        jP.className = 'atlas-paper-journal';
+        jP.textContent = journal;
+
+        const act = document.createElement('div');
+        act.className = 'atlas-paper-actions';
+        if (linkEl) {
+          const a = document.createElement('a');
+          a.className = 'pub-link';
+          a.href = linkEl.href;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = linkEl.textContent;
+          act.append(a);
+        }
+        const bib = document.createElement('button');
+        bib.type = 'button';
+        bib.className = 'bib-copy';
+        bib.textContent = 'BibTeX';
+        bib.addEventListener('click', () => {
+          copyText(buildBibTeX(article)).then(() => {
+            bib.textContent = isEnglish ? 'Copied ✓' : '已复制 ✓';
+            bib.classList.add('is-copied');
+            showToast(isEnglish ? 'BibTeX copied to clipboard' : '已复制 BibTeX 引用格式');
+            setTimeout(() => {
+              bib.textContent = 'BibTeX';
+              bib.classList.remove('is-copied');
+            }, 1600);
+          });
+        });
+        act.append(bib);
+
+        li.append(top, h4, jP, act);
+        atlasList.append(li);
+      });
+    }
+
+    atlasControls.forEach(c => c.addEventListener('click', () => selectAtlasSite(c)));
+    atlasFilterLink?.addEventListener('click', () => {
+      topic = activeAtlasTheme;
+      leadOnly = false;
+      search.value = '';
+      yearSelect.value = 'all';
+      limit = 12;
+      update();
+    });
+
+    const initial = atlasControls.find(c => c.classList.contains('is-active')) || atlasControls[0];
+    if (initial) selectAtlasSite(initial);
+  }
+
   update();
 }
 
@@ -333,11 +515,41 @@ if ('IntersectionObserver' in window && nav) {
   document.querySelectorAll('main section[id]').forEach(s => observer.observe(s));
 }
 
-// Back to top button
+// One-click email copy buttons
+document.querySelectorAll('.copy-email-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const email = btn.dataset.email || 'shens@bnu.edu.cn';
+    copyText(email).then(() => {
+      btn.classList.add('is-copied');
+      const isTextBtn = btn.classList.contains('contact-copy-btn');
+      const origText = btn.textContent;
+      if (isTextBtn) btn.textContent = isEnglish ? 'Copied ✓' : '已复制 ✓';
+      showToast(isEnglish ? `Copied: ${email}` : `已复制邮箱：${email}`);
+      setTimeout(() => {
+        btn.classList.remove('is-copied');
+        if (isTextBtn) btn.textContent = origText;
+      }, 1600);
+    });
+  });
+});
+
+// Scroll progress bar & Back to top button
+const progressBar = document.querySelector('#scroll-progress');
 const backBtn = document.querySelector('#back-to-top');
+function onScroll() {
+  if (backBtn) {
+    backBtn.classList.toggle('is-visible', window.scrollY > 520);
+  }
+  if (progressBar) {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+    progressBar.style.width = `${pct.toFixed(1)}%`;
+  }
+}
+if (backBtn || progressBar) {
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
 if (backBtn) {
-  const toggleBack = () => backBtn.classList.toggle('is-visible', window.scrollY > 520);
-  window.addEventListener('scroll', toggleBack, { passive: true });
-  toggleBack();
   backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 }
